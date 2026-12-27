@@ -6,15 +6,7 @@ html, body {
   scroll-behavior: smooth;
 }
 
-#bg0 {
-  background: url("backgrounds/bg0.jpg") no-repeat center center;
-  background-size: cover;   /* makes it fit horizontally */
-  height: 100vh;            /* full viewport height */
-  width: 100%;    
-  animation: bump 1.5s ease-in-out 2;          
-  animation-delay: 3.5s;
-  position: relative;
-}
+
 
 @keyframes bump {
   0%, 100% {
@@ -32,7 +24,9 @@ html, body {
   transform: translate(-50%, -50%);
   color: rgb(66, 61, 61);
   text-align: left;
-  font-family: 'Satisfy', cursive;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .overlay-text1 h1,
@@ -49,23 +43,25 @@ html, body {
 }
 
 .bg1 {
-  background: url("backgrounds/bg1.jpg") no-repeat center center;
+  background: url("backgrounds/bg_new.png") no-repeat center center;
   background-size: cover;
   height: 100vh;   /* full screen height */
   width: 100%;     /* full width */
-  position: relative;
+  position: fixed;
 }
 
 #abt-me, #abt-me-text {
   position: absolute;   
   transform: translate(-50%, -50%);
-  color: rgb(66, 61, 61);
-  text-align: left;
+  color: rgb(114, 15, 15);
+  text-align: justify;
   width : 65%;
   max-width: 700px;
   min-width: 250px;
   box-sizing: border-box;
-  font-family: 'Radley', serif;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
   display: block;
   white-space: normal;
   margin: 0;
@@ -73,21 +69,21 @@ html, body {
 
 
 #abt-me {
-  top: 13%;              
+  top: 15%;              
   left: 65%;           
-  font-size: 30px; 
+  font-size: 32px; 
 }
 
 #abt-me-text {
-  top: 35%;              
+  top: 36%;              
   left: 65%;           
-  font-size: 20px; 
+  font-size: 24px; 
 }
 
 #me1 {
   position: absolute;
   top: 12%;
-  right : 700px;
+  right : 750px;
   transform: translateX(-50%);
   width: 250px;
   z-index: 1;
@@ -96,8 +92,10 @@ html, body {
 
 #links, #links-text {
     margin : 0;
-    font-family: 'Radley', serif;
-    color: rgb(66, 61, 61);
+    font-family: "VT323", monospace;
+    font-weight: 400;
+    font-style: normal;
+    color: #9d4061;
     text-align: left;
 }
 
@@ -123,16 +121,56 @@ ul li::before {
 }
 
 #footer {
-  position: fixed;          /* stick to bottom of screen */
+  position: fixed;
   bottom: 0;
   left: 0;
-  width: 100%;              /* full width */
-  background: rgba(0, 0, 0, 0.6); /* black with 60% opacity */
-  color: white;             /* text color */
-  text-align: center;       /* center the text */
-  padding: 2px 0;          /* vertical padding */
-  font-family: 'Radley', serif;
+  width: 100%;
+  overflow: hidden;           /* clips text outside the bar */
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.578);
+  color: #9d4061;
   font-size: 18px;
   z-index: 999;
-  font-family: 'Satisfy', cursive;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+  padding: 4px 0;
+  text-align: center;
+}
+
+.desktop-notice {
+  display: none; /* hidden by default on desktop/landscape */
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .desktop-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;        
+    padding: 1.5rem;
+    background: rgba(243, 239, 230, 0.92);
+    backdrop-filter: blur(4px);
+    text-align: center;
+  }
+
+  .desktop-notice__box {
+    max-width: 22rem;
+    font-family: "VT323", monospace;
+    color: #9d4061;
+  }
+}
+
+.pixel-marquee {
+  display: inline-block;
+  padding-left: 100%;
+  animation: pixel-scroll 28s steps(160, end) infinite;
+  will-change: transform;
+}
+
+@keyframes pixel-scroll {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
 }
